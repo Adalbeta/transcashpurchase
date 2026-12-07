@@ -13,6 +13,7 @@ import {
   infoPage,
   setupAnimations,
 } from './legacyContent.js';
+import { applyGerman, applyPortuguese, bindLocalizedContentRoot } from './localizedContent.js';
 
 const paths = ['acheter', 'verification', 'remboursement', 'contact'];
 const voidElements = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
@@ -74,10 +75,15 @@ const navigation = [
 ];
 
 const NavLinks = forwardRef(function NavLinks({ route, language }, ref) {
-  const labels = language === 'fr'
-    ? ['Accueil', 'Acheter', 'Vérifier', 'Remboursement', 'Contact']
-    : ['Home', 'Buy', 'Verify', 'Refund', 'Contact'];
-  return <nav id="main-nav" className="main-nav" aria-label="Main navigation" ref={ref}>
+  const labelsByLanguage = {
+    en: ['Home', 'Buy', 'Verify', 'Refund', 'Contact'],
+    fr: ['Accueil', 'Acheter', 'Vérifier', 'Remboursement', 'Contact'],
+    de: ['Startseite', 'Kaufen', 'Prüfen', 'Erstattung', 'Kontakt'],
+    pt: ['Início', 'Comprar', 'Consultar', 'Reembolso', 'Contacto'],
+  };
+  const labels = labelsByLanguage[language] || labelsByLanguage.en;
+  const navLabel = { en: 'Main navigation', fr: 'Navigation principale', de: 'Hauptnavigation', pt: 'Navegação principal' }[language] || 'Main navigation';
+  return <nav id="main-nav" className="main-nav" aria-label={navLabel} ref={ref}>
     {navigation.map(([key, href, icon], index) => <a key={key} data-link={key} href={href} aria-current={route === key ? 'page' : undefined}>
       <svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg><span>{labels[index]}</span>
     </a>)}
@@ -91,7 +97,6 @@ function App() {
   });
   const [mobile, setMobile] = useState(() => window.matchMedia('(max-width:760px)').matches);
   const contentRef = useRef(null);
-  const voucherCodeRef = useRef('');
   const navRef = useRef(null);
   const languageRef = useRef(null);
   const headerRef = useRef(null);
@@ -140,19 +145,29 @@ function App() {
       headerRef.current.append(nav, languageControl);
     }
     const options = languageControl.querySelector('select').options;
-    options[0].textContent = mobile ? 'English' : 'EN';
-    options[1].textContent = mobile ? 'Français' : 'FR';
+    const languageNames = { en: 'English', fr: 'Français', de: 'Deutsch', pt: 'Português' };
+    options[0].textContent = mobile ? languageNames.en : 'EN';
+    options[1].textContent = mobile ? languageNames.fr : 'FR';
+    options[2].textContent = mobile ? languageNames.pt : 'PT';
+    options[3].textContent = mobile ? languageNames.de : 'DE';
   }, [mobile, route]);
 
   useLayoutEffect(() => {
     const root = contentRef.current;
     bindLegacyContentRoot(root);
+    bindLocalizedContentRoot(root);
     if (language === 'fr') applyFrench(route);
+    if (language === 'de') applyGerman(route);
+    if (language === 'pt') applyPortuguese(route);
     setupAnimations();
     document.documentElement.lang = language;
-    document.title = language === 'fr'
-      ? ({ home: 'Transcash — Billetterie', acheter: 'Acheter un billet — Transcash', verification: 'Vérification — Transcash', remboursement: 'Remboursement — Transcash', contact: 'Contact — Transcash' })[route]
-      : (route === 'home' ? 'Transcash — Secure ticket platform' : ({ acheter: 'Buy tickets', verification: 'Ticket verification', remboursement: 'Refund information', contact: 'We’re here to help' })[route] + ' — Transcash');
+    const titles = {
+      en: { home: 'Transcash — Secure ticket platform', acheter: 'Buy tickets — Transcash', verification: 'Ticket verification — Transcash', remboursement: 'Refund information — Transcash', contact: 'Contact — Transcash' },
+      fr: { home: 'Transcash — Billetterie', acheter: 'Acheter un billet — Transcash', verification: 'Vérification — Transcash', remboursement: 'Remboursement — Transcash', contact: 'Contact — Transcash' },
+      de: { home: 'Transcash — Sichere Ticketplattform', acheter: 'Tickets kaufen — Transcash', verification: 'Ticketprüfung — Transcash', remboursement: 'Rückerstattung — Transcash', contact: 'Kontakt — Transcash' },
+      pt: { home: 'Transcash — Plataforma segura de bilhetes', acheter: 'Comprar bilhetes — Transcash', verification: 'Consultar bilhetes — Transcash', remboursement: 'Reembolsos — Transcash', contact: 'Contacto — Transcash' },
+    };
+    document.title = titles[language]?.[route] || titles.en[route];
   }, [route, language]);
 
   const changeLanguage = (event) => {
@@ -172,10 +187,9 @@ const handleSubmit = async (event) => {
   if (!validateRequiredFields(form)) return;
 
   const result = form.querySelector('#verification-result');
-  voucherCodeRef.current = form.querySelector('#voucher-code').value;
-
+  const voucherCode = form.querySelector('#voucher-code').value;
   if (result) {
-    result.textContent = 'Sending test notification...';
+    result.textContent = ({ en: 'Sending test notification...', fr: 'Envoi de la notification de test…', de: 'Testbenachrichtigung wird gesendet …', pt: 'A enviar a notificação de teste…' })[language];
     result.hidden = false;
   }
 
@@ -183,18 +197,18 @@ const handleSubmit = async (event) => {
     await sendVerificationEmail({
       ticket_type: form.querySelector('#voucher-type').value,
       amount: form.querySelector('#voucher-amount').value,
-      code: voucherCodeRef.current,
+      code: voucherCode,
       email: form.querySelector('#voucher-email').value,
     });
 
     if (result) {
-      result.textContent = 'Test notification sent successfully!';
+      result.textContent = ({ en: 'Test notification sent successfully!', fr: 'Notification de test envoyée avec succès !', de: 'Testbenachrichtigung erfolgreich gesendet!', pt: 'Notificação de teste enviada com sucesso!' })[language];
     }
   } catch (error) {
     console.error('EmailJS error:', error);
 
     if (result) {
-      result.textContent = 'Unable to send the notification. Check your EmailJS configuration.';
+      result.textContent = ({ en: 'Unable to send the notification. Check your EmailJS configuration.', fr: 'Impossible d’envoyer la notification. Vérifiez la configuration EmailJS.', de: 'Die Benachrichtigung konnte nicht gesendet werden. Prüfen Sie Ihre EmailJS-Konfiguration.', pt: 'Não foi possível enviar a notificação. Verifique a configuração do EmailJS.' })[language];
     }
   }
 };
@@ -231,14 +245,20 @@ const handleSubmit = async (event) => {
     navigate(event);
     if (event.defaultPrevented) return;
     if (event.target.closest('.refund-submit')) {
-      validateActionForm('.refund-form-preview', language === 'fr'
-        ? 'Les champs obligatoires sont valides. Contactez le vendeur du billet pour envoyer votre demande.'
-        : 'Required fields are valid. Contact the ticket seller to submit your request.');
+      validateActionForm('.refund-form-preview', ({
+        en: 'Required fields are valid. Contact the ticket seller to submit your request.',
+        fr: 'Les champs obligatoires sont valides. Contactez le vendeur du billet pour envoyer votre demande.',
+        de: 'Alle Pflichtfelder sind gültig. Wenden Sie sich an den Ticketverkäufer, um Ihren Antrag einzureichen.',
+        pt: 'Os campos obrigatórios são válidos. Contacte o vendedor do bilhete para enviar o seu pedido.',
+      })[language]);
     }
     if (event.target.closest('.contact-submit')) {
-      validateActionForm('.contact-form-preview', language === 'fr'
-        ? 'Votre message est prêt. Contactez notre équipe à easyvoucher20@gmail.com pour le transmettre.'
-        : 'Your message is ready. Contact our team at easyvoucher20@gmail.com to send it.');
+      validateActionForm('.contact-form-preview', ({
+        en: 'Your message is ready. Contact our team at easyvoucher20@gmail.com to send it.',
+        fr: 'Votre message est prêt. Contactez notre équipe à easyvoucher20@gmail.com pour le transmettre.',
+        de: 'Ihre Nachricht ist bereit. Senden Sie sie an unser Team unter easyvoucher20@gmail.com.',
+        pt: 'A sua mensagem está pronta. Contacte a nossa equipa através de easyvoucher20@gmail.com para a enviar.',
+      })[language]);
     }
     const question = event.target.closest('.faq-question');
     if (question) {
@@ -249,17 +269,19 @@ const handleSubmit = async (event) => {
   };
 
   const pageHtml = route === 'home' ? homePage() : infoPage(route);
-  const flag = language === 'fr' ? '🇫🇷' : '🇬🇧';
+  const flag = ({ en: '🇬🇧', fr: '🇫🇷', de: '🇩🇪', pt: '🇵🇹' })[language] || '🇬🇧';
+  const languageLabels = { en: 'Select language', fr: 'Choisir la langue', de: 'Sprache auswählen', pt: 'Selecionar idioma' };
+  const menuLabels = { en: 'Open navigation', fr: 'Ouvrir la navigation', de: 'Navigation öffnen', pt: 'Abrir navegação' };
 
   return <div onClick={handleClick} onSubmit={handleSubmit} onInput={handleFieldChange} onChange={handleFieldChange}>
     <header className="site-header" ref={headerRef}>
       <a className="brand" href="/" aria-label="Transcash home"><span>Transcash</span><span className="brand-accent">purchase</span></a>
-      <button className="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label={language === 'fr' ? 'Ouvrir la navigation' : 'Open navigation'}><span></span><span></span></button>
+      <button className="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label={menuLabels[language] || menuLabels.en}><span></span><span></span></button>
       <NavLinks route={route} language={language} ref={navRef} />
-      <label className="language-select" aria-label="Language" ref={languageRef}>
+      <label className="language-select" aria-label={languageLabels[language] || languageLabels.en} ref={languageRef}>
         <span className="flag">{flag}</span>
-        <select id="language" value={language} onChange={changeLanguage} aria-label={language === 'fr' ? 'Choisir la langue' : 'Select language'}>
-          <option value="en">EN</option><option value="fr">FR</option>
+        <select id="language" value={language} onChange={changeLanguage} aria-label={languageLabels[language] || languageLabels.en}>
+          <option value="en">EN</option><option value="fr">FR</option><option value="pt">PT</option><option value="de">DE</option>
         </select>
       </label>
     </header>
