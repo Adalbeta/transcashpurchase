@@ -141,7 +141,7 @@ export function applyFrench(key) {
     set('#voucher-type option:first-child','Choisir un type'); set('#voucher-amount option:first-child','Choisir un montant'); set('#hide-code option:first-child','Non');
     setInputPlaceholders('.verification-form input',['Saisissez votre code','Saisissez votre adresse e-mail']);
     set('.code-safety-note','Vous pouvez remplir ces champs. Les informations saisies ne sont ni enregistrées ni envoyées.');
-    set('.verification-submit','Voir les conseils de sécurité');
+    set('.verification-submit','Authentifier');
     set('#verification-result','Pour vérifier un voucher, consultez directement le site ou l’application officielle de son émetteur. Ne partagez votre code avec personne.');
     set('.verify-benefits h2','Pourquoi vérifier votre billet ?');
     setMany('.verify-benefits .benefit-card h3',['Protection contre la fraude','Gain de temps','Protection du voucher','Résultat fiable']);
