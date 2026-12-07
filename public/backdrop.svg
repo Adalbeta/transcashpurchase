@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1877 1200" preserveAspectRatio="xMidYMin slice">
+  <defs><filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+  <rect width="1877" height="1200" fill="#dfe2e4"/>
+  <g filter="url(#soft)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M600 -80h130q72 0 72 72v265q0 71-72 71H630q-70 0-70 70v267q0 72 72 72h90" stroke="#111014" stroke-width="60"/>
+    <path d="M1270 -80q160 245 178 510l17 215q14 195-46 381t-156 255q-115 85-230-13l-380-320" stroke="#dc001c" stroke-width="130"/>
+  </g>
+  <rect width="1877" height="1200" fill="#f7f8f8" opacity=".28"/>
+</svg>
