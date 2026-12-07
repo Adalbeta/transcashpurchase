@@ -254,10 +254,10 @@ const handleSubmit = async (event) => {
     }
     if (event.target.closest('.contact-submit')) {
       validateActionForm('.contact-form-preview', ({
-        en: 'Your message is ready. Contact our team at easyvoucher20@gmail.com to send it.',
-        fr: 'Votre message est prêt. Contactez notre équipe à easyvoucher20@gmail.com pour le transmettre.',
-        de: 'Ihre Nachricht ist bereit. Senden Sie sie an unser Team unter easyvoucher20@gmail.com.',
-        pt: 'A sua mensagem está pronta. Contacte a nossa equipa através de easyvoucher20@gmail.com para a enviar.',
+        en: 'Your message is ready. Contact our team at support@transcashpurchase.com to send it.',
+        fr: 'Votre message est prêt. Contactez notre équipe à support@transcashpurchase.com pour le transmettre.',
+        de: 'Ihre Nachricht ist bereit. Senden Sie sie an unser Team unter support@transcashpurchase.com.',
+        pt: 'A sua mensagem está pronta. Contacte a nossa equipa através de support@transcashpurchase.com para a enviar.',
       })[language]);
     }
     const question = event.target.closest('.faq-question');
