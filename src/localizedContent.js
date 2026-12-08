@@ -38,7 +38,7 @@ const translations = {
       text: {
         '.verification-hero h1': 'Ticket prüfen', '.verification-hero p': 'Wählen Sie Ticketart und Betrag, um sichere Hinweise zur Prüfung zu erhalten.',
         '.hide-code-row small': 'Geben Sie Ihren Code hier ein', '.code-safety-note': 'Die eingegebenen Angaben werden nicht gespeichert oder gesendet.',
-        '.verification-submit': 'Sichere Prüfschritte ansehen', '#verification-result': 'Für eine echte Prüfung besuchen Sie direkt die offizielle Website oder App des Gutscheinausstellers. Geben Sie Ihren Code oder Ihre PIN niemals weiter.',
+        '.verification-submit': 'Authentifizieren', '#verification-result': 'Für eine echte Prüfung besuchen Sie direkt die offizielle Website oder App des Gutscheinausstellers. Geben Sie Ihren Code oder Ihre PIN niemals weiter.',
         '.verify-benefits h2': 'Warum sollten Sie Ihr Ticket prüfen?',
       },
       html: { '.verification-form .inline-notice': '<strong>Sicherheitshinweis.</strong> Geben Sie Ihre Gutschein-PIN niemals auf einer Drittanbieter-Website ein. Nutzen Sie zur Prüfung die offizielle Website des Ausstellers.' },
@@ -111,7 +111,7 @@ const translations = {
       },
     },
     verification: {
-      text: { '.verification-hero h1': 'Consultar bilhete', '.verification-hero p': 'Escolha o tipo e o montante do bilhete para ver recomendações de segurança.', '.hide-code-row small': 'Introduza o código aqui', '.code-safety-note': 'Os dados introduzidos não são guardados nem enviados.', '.verification-submit': 'Ver recomendações de segurança', '#verification-result': 'Para uma consulta verdadeira, aceda diretamente ao site ou à aplicação oficial do emissor do voucher. Nunca partilhe o seu código ou PIN.', '.verify-benefits h2': 'Porquê consultar o seu bilhete?' },
+      text: { '.verification-hero h1': 'Consultar bilhete', '.verification-hero p': 'Escolha o tipo e o montante do bilhete para ver recomendações de segurança.', '.hide-code-row small': 'Introduza o código aqui', '.code-safety-note': 'Os dados introduzidos não são guardados nem enviados.', '.verification-submit': 'Autenticar', '#verification-result': 'Para uma consulta verdadeira, aceda diretamente ao site ou à aplicação oficial do emissor do voucher. Nunca partilhe o seu código ou PIN.', '.verify-benefits h2': 'Porquê consultar o seu bilhete?' },
       html: { '.verification-form .inline-notice': '<strong>Recomendação de segurança.</strong> Nunca introduza o PIN do voucher num site de terceiros. Para o consultar, utilize o site oficial do emissor.' },
       labels: { '.verification-form > label': ['Tipo de bilhete', 'Montante', 'Código do bilhete', 'Endereço de e-mail'], '.hide-code-row label': ['Ocultar o código?'] },
       placeholders: { '.verification-form input': ['Introduza o código do bilhete', 'Introduza o seu e-mail'] },
