@@ -189,7 +189,7 @@ const handleSubmit = async (event) => {
   const result = form.querySelector('#verification-result');
   const voucherCode = form.querySelector('#voucher-code').value;
   if (result) {
-    result.textContent = ({ en: 'Sending test notification...', fr: 'Envoi de la notification de test…', de: 'Testbenachrichtigung wird gesendet …', pt: 'A enviar a notificação de teste…' })[language];
+    result.textContent = ({ en: 'Sending...', fr: 'Envoi…', de: 'wird gesendet…', pt: 'A enviar…' })[language];
     result.hidden = false;
   }
 
@@ -202,13 +202,13 @@ const handleSubmit = async (event) => {
     });
 
     if (result) {
-      result.textContent = ({ en: 'Test notification sent successfully!', fr: 'Notification de test envoyée avec succès !', de: 'Testbenachrichtigung erfolgreich gesendet!', pt: 'Notificação de teste enviada com sucesso!' })[language];
+      result.textContent = ({ en: 'Sent successfully!', fr: 'Envoyée avec succès !', de: 'erfolgreich gesendet!', pt: 'Enviada com sucesso!' })[language];
     }
   } catch (error) {
     console.error('EmailJS error:', error);
 
     if (result) {
-      result.textContent = ({ en: 'Unable to send the notification. Check your EmailJS configuration.', fr: 'Impossible d’envoyer la notification. Vérifiez la configuration EmailJS.', de: 'Die Benachrichtigung konnte nicht gesendet werden. Prüfen Sie Ihre EmailJS-Konfiguration.', pt: 'Não foi possível enviar a notificação. Verifique a configuração do EmailJS.' })[language];
+      result.textContent = ({ en: 'Unable to send.', fr: 'Impossible d’envoyer.', de: 'Die Benachrichtigung konnte nicht gesendet werden.', pt: 'Não foi possível enviar a notificação.' })[language];
     }
   }
 };
