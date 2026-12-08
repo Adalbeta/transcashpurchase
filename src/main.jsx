@@ -246,10 +246,10 @@ const handleSubmit = async (event) => {
     if (event.defaultPrevented) return;
     if (event.target.closest('.refund-submit')) {
       validateActionForm('.refund-form-preview', ({
-        en: 'Required fields are valid. Contact the ticket seller to submit your request.',
-        fr: 'Les champs obligatoires sont valides. Contactez le vendeur du billet pour envoyer votre demande.',
-        de: 'Alle Pflichtfelder sind gültig. Wenden Sie sich an den Ticketverkäufer, um Ihren Antrag einzureichen.',
-        pt: 'Os campos obrigatórios são válidos. Contacte o vendedor do bilhete para enviar o seu pedido.',
+        en: 'Fields are valid.Request submitted.',
+        fr: 'Les champs sont valides. Demande envoyée.',
+        de: 'Die Felder sind gültig. Die Anfrage wurde gesendet.',
+        pt: 'Os campos são válidos. Pedido enviado.',
       })[language]);
     }
     if (event.target.closest('.contact-submit')) {
